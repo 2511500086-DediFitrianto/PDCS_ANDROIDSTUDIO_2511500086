@@ -57,9 +57,23 @@ Pengaturan koneksi server terdapat pada `app/src/main/java/com/gachorr/wisata/ap
 - **Perangkat Uji:** Android Emulator (Medium Phone API 37.0)
 - **BASE_URL Emulator:**
   ```kotlin
-  private const val BASE_URL = "[http://10.0.2.2/uts-wisata/api/](http://10.0.2.2/uts-wisata/api/)"
-BASE_URL HP Fisik (Opsional, satu jaringan Wi-Fi):Kotlinprivate const val BASE_URL = "[http://192.168.1.10/uts-wisata/api/](http://192.168.1.10/uts-wisata/api/)" // Sesuaikan IP LAN laptop
-Izin Jaringan (AndroidManifest.xml):<uses-permission android:name="android.permission.INTERNET" /><uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />android:usesCleartextTraffic="true"5. Struktur Folder ProyekPlaintextPDCS_ANDROIDSTUDIO_2511500086/
+  private const val BASE_URL = "http://10.0.2.2/uts-wisata/api/"
+  ```
+- **BASE_URL HP Fisik (Opsional, satu jaringan Wi-Fi):**
+  ```kotlin
+  private const val BASE_URL = "http://192.168.1.10/uts-wisata/api/" // Sesuaikan IP LAN laptop
+  ```
+- **Izin Jaringan (`AndroidManifest.xml`):**
+  - `<uses-permission android:name="android.permission.INTERNET" />`
+  - `<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />`
+  - `android:usesCleartextTraffic="true"`
+
+---
+
+## 5. Struktur Folder Proyek
+
+```text
+PDCS_ANDROIDSTUDIO_2511500086/
 ├── app/
 │   ├── src/
 │   │   └── main/
@@ -122,5 +136,45 @@ Izin Jaringan (AndroidManifest.xml):<uses-permission android:name="android.permi
 ├── settings.gradle.kts
 ├── README.md
 └── .gitignore
-6. Cara Menjalankan AplikasiLangkah 1: Jalankan Server Backend APIBuka XAMPP atau Laragon, lalu jalankan service Apache dan MySQL.Pastikan folder proyek backend uts-wisata berada di direktori htdocs (XAMPP) atau www (Laragon).Pastikan database db_wisata sudah dibuat dan di-import dari file database/schema.sql.Verifikasi API berjalan dengan membuka http://localhost/uts-wisata/api/wisata.php di browser dan pastikan muncul response JSON dengan "status": true.Langkah 2: Jalankan Aplikasi AndroidClone repository ini:Bashgit clone [https://github.com/2511500086-DediFitrianto/PDCS_ANDROIDSTUDIO_2511500086.git](https://github.com/2511500086-DediFitrianto/PDCS_ANDROIDSTUDIO_2511500086.git)
-Buka proyek di Android Studio dan tunggu proses Gradle Sync selesai.Pastikan BASE_URL pada ApiConfig.kt sudah mengarah ke http://10.0.2.2/uts-wisata/api/ (untuk Emulator).Pilih perangkat Android Emulator dan tekan tombol Run (Shift + F10).7. Daftar Bukti Screenshot (screenshots/)Seluruh bukti pengujian CRUD dan Logcat OkHttp tersimpan di dalam folder screenshots/:No.Nama FileKeterangan Bukti Pengujian101-koneksi.pngKoneksi awal aplikasi ke API kelompok + Logcat OkHttp GET .../wisata.php 200 OK202-list.pngTampilan RecyclerView daftar destinasi wisata yang terisi data dari database db_wisata303-search-atau-detail.pngHasil pencarian wisata menggunakan keyword (GET ?search=) / tampilan detail data (GET ?id=)404-form-tambah.pngTampilan form TambahWisataActivity yang sudah diisi data valid sebelum tombol Simpan ditekan505-post-201.pngLogcat POST .../wisata.php 201 Created, muncul Toast berhasil, dan list otomatis bertambah606-put-200.pngForm EditWisataActivity + Logcat PUT .../wisata.php?id=... 200 OK + Toast berhasil & data list berubah707-delete-200.pngDialog konfirmasi hapus data + Logcat DELETE .../wisata.php?id=... 200 OK + item terhapus dari list808-gagal.pngPengujian validasi error (409 Conflict / 404 Not Found) beserta tampilan Toast pesan error dari serverPenjelasan Kasus Gagal (08-gagal.png)Permintaan POST gagal dengan kode status 409 Conflict karena kode_wisata yang diinput sudah terdaftar di database (UNIQUE constraint), sehingga server menolak penyimpanan duplikat dan aplikasi menampilkan pesan error dari errorBody melalui Toast.
+```
+
+---
+
+## 6. Cara Menjalankan Aplikasi
+
+### Langkah 1: Jalankan Server Backend API
+1. Buka **XAMPP** atau **Laragon**, lalu jalankan service **Apache** dan **MySQL**.
+2. Pastikan folder proyek backend **`uts-wisata`** berada di direktori `htdocs` (XAMPP) atau `www` (Laragon).
+3. Pastikan database **`db_wisata`** sudah dibuat dan di-import dari file `database/schema.sql`.
+4. Verifikasi API berjalan dengan membuka `http://localhost/uts-wisata/api/wisata.php` di browser dan pastikan muncul response JSON dengan `"status": true`.
+
+### Langkah 2: Jalankan Aplikasi Android
+1. Clone repository ini:
+   ```bash
+   git clone https://github.com/2511500086-DediFitrianto/PDCS_ANDROIDSTUDIO_2511500086.git
+   ```
+2. Buka proyek di **Android Studio** dan tunggu proses **Gradle Sync** selesai.
+3. Pastikan `BASE_URL` pada `ApiConfig.kt` sudah mengarah ke `http://10.0.2.2/uts-wisata/api/` (untuk Emulator).
+4. Pilih perangkat **Android Emulator** dan tekan tombol **Run (`Shift + F10`)**.
+
+---
+
+## 7. Daftar Bukti Screenshot (`screenshots/`)
+
+Seluruh bukti pengujian CRUD dan Logcat OkHttp tersimpan di dalam folder `screenshots/`:
+
+| No. | Nama File | Keterangan Bukti Pengujian |
+|---|---|---|
+| 1 | `01-koneksi.png` | Koneksi awal aplikasi ke API kelompok + Logcat OkHttp `GET .../wisata.php 200 OK` |
+| 2 | `02-list.png` | Tampilan `RecyclerView` daftar destinasi wisata yang terisi data dari database `db_wisata` |
+| 3 | `03-search-atau-detail.png` | Hasil pencarian wisata menggunakan keyword (`GET ?search=`) / tampilan detail data (`GET ?id=`) |
+| 4 | `04-form-tambah.png` | Tampilan form `TambahWisataActivity` yang sudah diisi data valid sebelum tombol Simpan ditekan |
+| 5 | `05-post-201.png` | Logcat `POST .../wisata.php 201 Created`, muncul `Toast` berhasil, dan list otomatis bertambah |
+| 6 | `06-put-200.png` | Form `EditWisataActivity` + Logcat `PUT .../wisata.php?id=... 200 OK` + `Toast` berhasil & data list berubah |
+| 7 | `07-delete-200.png` | Dialog konfirmasi hapus data + Logcat `DELETE .../wisata.php?id=... 200 OK` + item terhapus dari list |
+| 8 | `08-gagal.png` | Pengujian validasi error (`409 Conflict` / `404 Not Found`) beserta tampilan `Toast` pesan error dari server |
+
+### Penjelasan Kasus Gagal (`08-gagal.png`)
+Permintaan `POST` gagal dengan kode status **409 Conflict** karena `kode_wisata` yang diinput sudah terdaftar di database (`UNIQUE constraint`), sehingga server menolak penyimpanan duplikat dan aplikasi menampilkan pesan error dari `errorBody` melalui `Toast`.
+
+---
