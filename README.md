@@ -1,51 +1,65 @@
 # UAS - Sistem Manajemen Wisata (Android Kotlin + Retrofit)
 
-Aplikasi Mobile Android berbasis **Kotlin + Retrofit** yang terhubung ke **REST API Sistem Manajemen Wisata (UTS)** untuk pengelolaan data kategori wisata, destinasi wisata, dan pemesanan tiket.
+Aplikasi Mobile Android berbasis **Kotlin + Retrofit** yang terhubung ke **REST API Sistem Manajemen Wisata (UTS)** untuk mengimplementasikan operasi CRUD (`GET`, `POST`, `PUT`, `DELETE`), pencarian, detail data, serta penanganan error jaringan dan validasi server.
 
-## 1. Anggota Kelompok
+- **Tema:** Sistem Manajemen Wisata
+- **Package Name:** `com.gachorr.wisata`
+- **Repository REST API (Backend UTS):** `https://github.com/2511500086-DediFitrianto/uts-wisata` *(sesuaikan dengan link repo API kelompok)*
+- **Repository Android (UAS):** `https://github.com/2511500086-DediFitrianto/PDCS_ANDROIDSTUDIO_2511500086`
+- **Endpoint Utama yang Digunakan:** `api/wisata.php` (didukung endpoint relasi `api/kategori.php` dan `api/pemesanan.php`)
 
-| No. | NIM | Nama | Tugas |
+---
+
+## 1. Anggota Kelompok & Pembagian Tugas (Implementasi & Presentasi)
+
+| No. | NIM | Nama | Peran & Tugas UAS Sesuai Modul |
 |---|---|---|---|
-| 1 | 2511500085 | Irsya | Setup project, `ApiConfig`, `ApiInterface`, model response, modul Kategori (`KategoriActivity`, `FormKategoriActivity`, `KategoriAdapter`) |
-| 2 | 2511500047 | Pika | Modul Destinasi Wisata (`MainActivity`, `TambahWisataActivity`, `EditWisataActivity`, `WisataAdapter`) |
-| 3 | 2511500083 | Salsa | Modul Pemesanan Tiket (`PemesananActivity`, `FormPemesananActivity`, `PemesananAdapter`) & validasi input |
-| 4 | 2511500086 | Dedi | Desain UI/UX (`drawable` & `layout`), integrasi API, pengujian aplikasi & dokumentasi |
+| 1 | 2511500086 | Dedi | **Tema, Database, Koneksi & Dokumentasi:** Menjelaskan Tema Sistem Manajemen Wisata, ERD & `database/schema.sql`, endpoint utama (`api/wisata.php`), `BASE_URL`, demo koneksi + Logcat `GET 200 OK`, penyusunan `README.md`, `screenshots/`, serta kesimpulan presentasi |
+| 2 | 2511500085 | Irsya | **GET (List, Search, Detail & RecyclerView):** Implementasi dan demo menampilkan daftar data (`MainActivity`, `KategoriActivity`, `PemesananActivity`), pencarian (`GET ?search=`), detail data (`GET ?id=`), `Adapter`, `RecyclerView`, loading, dan empty state |
+| 3 | 2511500047 | Pika | **POST (Tambah Data):** Implementasi dan demo form tambah (`TambahWisataActivity`, `FormKategoriActivity`, `FormPemesananActivity`), validasi input client, serta demo response `201 Created`, `409 Conflict`, dan `404 Not Found` |
+| 4 | 2511500083 | Salsa | **PUT & DELETE (Edit & Hapus Data):** Implementasi dan demo form edit (`EditWisataActivity`, `PUT ?id=`), dialog konfirmasi hapus (`DELETE ?id=`), pembacaan `errorBody`, pengecekan `status == true`, dan auto-refresh list |
 
-## 2. Teknologi
-- **Bahasa Pemrograman:** Kotlin
+---
+
+## 2. Teknologi & Stack Android
 - **IDE:** Android Studio
-- **Minimum SDK:** API 24 (Android 7.0) | **Target SDK:** API 34/35
-- **Networking & JSON Parsing:** Retrofit 2, Converter Gson, OkHttp Logging Interceptor
-- **Komponen UI:** XML Layout, Material Design, RecyclerView, CardView, NumberFormat (`id-ID` Rupiah)
-- **Backend API (Lanjutan UTS):** PHP 8.1+ Native REST API + MySQL/MariaDB (`db_wisata`)
-- **Version Control:** Git + GitHub (`https://github.com/2511500086-DediFitrianto/PDCS_ANDROIDSTUDIO_2511500086`)
+- **Bahasa:** Kotlin (`viewBinding = true`)
+- **Minimum SDK:** API 24 | **Target SDK:** API 34/35
+- **Networking & Async:** Retrofit 2, Converter Gson, Kotlin Coroutines (`lifecycleScope` + `Dispatchers.IO`), OkHttp Logging Interceptor
+- **UI & Komponen:** Material Design, `RecyclerView`, `CardView`, `NumberFormat` (`id-ID`)
+- **Backend API:** PHP 8.1+ Native REST API + MySQL/MariaDB (`db_wisata`)
 
-## 3. Arsitektur & Alur Sistem
+---
 
-```mermaid
-flowchart LR
-    A[Activity & Adapter<br/>com.gachorr.wisata] -->|Request HTTP<br/>GET/POST/PUT/DELETE| B[ApiConfig & ApiInterface<br/>Retrofit + Gson]
-    B -->|JSON over HTTP<br/>10.0.2.2 / IP Lokal| C[REST API PHP<br/>uts-wisata/api/]
-    C -->|Prepared Statement| D[(Database MySQL<br/>db_wisata)]
-    D -->|Result Set| C
-    C -->|Response JSON<br/>status, message, data| B
-    B -->|Update RecyclerView| A
-```
+## 3. Arsitektur Database (ERD) & Pemetaan Field Endpoint Utama
 
-## 4. Fitur Aplikasi
-1. **Manajemen Destinasi Wisata (`MainActivity`, `TambahWisataActivity`, `EditWisataActivity`)**
-   - Menampilkan daftar destinasi wisata lengkap dengan kode wisata, nama, lokasi, dan format harga Rupiah (`Rp`).
-   - Fitur pencarian destinasi wisata (`Cari` & `Reset`) serta filter cepat berdasarkan kategori melalui chip (`Semua`, `Wisata Alam`, `Sejarah & Budaya`, `Kuliner`).
-   - Menambah destinasi wisata baru (`+ Wisata`), mengubah data wisata (`Edit`), dan menghapus wisata (`Hapus`).
-2. **Manajemen Kategori Wisata (`KategoriActivity`, `FormKategoriActivity`)**
-   - Menampilkan daftar kategori wisata (`GET`), pencarian kategori, tambah kategori baru (`POST`), ubah kategori (`PUT`), dan hapus kategori (`DELETE`).
-3. **Manajemen Pemesanan Tiket (`PemesananActivity`, `FormPemesananActivity`)**
-   - Menampilkan daftar transaksi pemesanan tiket (`GET`), pencarian pemesanan, buat pemesanan tiket baru (`POST`), ubah data/status pemesanan (`pending`, `lunas`, `batal`) via `PUT`, dan hapus data (`DELETE`).
+### A. Relasi Database (`db_wisata`)
+- `kategori.id_kategori` (PK) **1 : N** `wisata.id_kategori` (FK)
+- `wisata.id_wisata` (PK) **1 : N** `pemesanan.id_wisata` (FK)
 
-## 5. Struktur Folder
+### B. Tabel Mapping Field (`api/wisata.php`)
+Sesuai kontrak REST API kelompok, berikut pemetaan 3 peran field pada endpoint utama `api/wisata.php`:
 
-```text
-PDCS_ANDROIDSTUDIO_2511500086/
+| Peran Field | Nama Field API | Tipe Data | Keterangan & Penggunaan di Android |
+|---|---|---|---|
+| **Field Utama (Teks)** | `nama_wisata` | `VARCHAR` | Ditampilkan paling menonjol pada setiap item kartu `RecyclerView` (`item_wisata.xml`) |
+| **Field Unik** | `kode_wisata` | `VARCHAR (UNIQUE)` | Kode unik destinasi (contoh: `WS100`, `WST-006`). Tidak boleh duplikat; digunakan untuk pengujian error `409 Conflict` |
+| **Field Foreign Key (FK)** | `id_kategori` (kirim) / `nama_kategori` (tampil) | `INT (FK)` / `VARCHAR` | Saat `POST` dan `PUT`, aplikasi mengirim angka ID (`id_kategori`). Saat `GET`, server melakukan `JOIN` ke tabel `kategori` sehingga tampil nama relasinya (`nama_kategori`) |
+
+> **Catatan Edit (`PUT`):** Apabila response `GET` hanya menampilkan `nama_kategori` tanpa `id_kategori`, pengguna menginput ID kategori secara manual sesuai data master pada tabel `kategori` (contoh: `1` = Wisata Alam, `2` = Sejarah & Budaya, `3` = Kuliner).
+
+---
+
+## 4. Konfigurasi `BASE_URL` & Perangkat
+
+Pengaturan koneksi server terdapat pada `app/src/main/java/com/gachorr/wisata/api/ApiConfig.kt`:
+
+- **Perangkat Uji:** Android Emulator (Medium Phone API 37.0)
+- **BASE_URL Emulator:**
+  ```kotlin
+  private const val BASE_URL = "[http://10.0.2.2/uts-wisata/api/](http://10.0.2.2/uts-wisata/api/)"
+BASE_URL HP Fisik (Opsional, satu jaringan Wi-Fi):Kotlinprivate const val BASE_URL = "[http://192.168.1.10/uts-wisata/api/](http://192.168.1.10/uts-wisata/api/)" // Sesuaikan IP LAN laptop
+Izin Jaringan (AndroidManifest.xml):<uses-permission android:name="android.permission.INTERNET" /><uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />android:usesCleartextTraffic="true"5. Struktur Folder ProyekPlaintextPDCS_ANDROIDSTUDIO_2511500086/
 ├── app/
 │   ├── src/
 │   │   └── main/
@@ -92,90 +106,21 @@ PDCS_ANDROIDSTUDIO_2511500086/
 │   │       └── AndroidManifest.xml
 │   └── build.gradle.kts
 ├── gradle/
-├── screenshot/
-│   └── README.txt
+├── screenshots/
+│   ├── 01-koneksi.png
+│   ├── 02-list.png
+│   ├── 03-search-atau-detail.png
+│   ├── 04-form-tambah.png
+│   ├── 05-post-201.png
+│   ├── 06-put-200.png
+│   ├── 07-delete-200.png
+│   └── 08-gagal.png
 ├── build.gradle.kts
 ├── gradle.properties
 ├── gradlew
 ├── gradlew.bat
 ├── settings.gradle.kts
-├── link-video.txt
 ├── README.md
 └── .gitignore
-```
-
-## 6. Cara Menjalankan
-
-### A. Menjalankan Server Backend API (UTS)
-1. Jalankan **Apache** dan **MySQL** melalui XAMPP / Laragon.
-2. Pastikan folder backend **`uts-wisata`** sudah berada di `htdocs` / `www` dan database **`db_wisata`** sudah di-import dari `database/schema.sql`.
-3. Uji akses API melalui browser di `http://localhost/uts-wisata/api/wisata.php`.
-
-### B. Menjalankan Aplikasi Android
-1. Clone repository atau buka folder proyek di **Android Studio**:
-   ```bash
-   git clone https://github.com/2511500086-DediFitrianto/PDCS_ANDROIDSTUDIO_2511500086.git
-   ```
-2. Tunggu proses **Gradle Sync** hingga seluruh library (`Retrofit`, `Gson`, `OkHttp`) selesai dimuat.
-3. Sesuaikan `BASE_URL` di dalam file `app/src/main/java/com/gachorr/wisata/api/ApiConfig.kt`:
-   - **Android Emulator:** `http://10.0.2.2/uts-wisata/`
-   - **Perangkat HP Fisik (satu jaringan Wi-Fi):** `http://<IP-LAPTOP>/uts-wisata/`
-4. Pastikan izin `INTERNET` dan `android:usesCleartextTraffic="true"` telah aktif di `AndroidManifest.xml`.
-5. Jalankan aplikasi dengan menekan **Run (`Shift + F10`)**.
-
-## 7. Integrasi Endpoint API (`ApiInterface.kt`)
-
-Base URL Emulator: `http://10.0.2.2/uts-wisata/`
-
-| Modul | Method | Endpoint | Activity Terkait |
-|---|---|---|---|
-| Wisata | `GET` | `api/wisata.php` / `?search=` | `MainActivity` |
-| Wisata | `POST` | `api/wisata.php` | `TambahWisataActivity` |
-| Wisata | `PUT` | `api/wisata.php?id={id}` | `EditWisataActivity` |
-| Wisata | `DELETE` | `api/wisata.php?id={id}` | `MainActivity` (`WisataAdapter`) |
-| Kategori | `GET` | `api/kategori.php` / `?search=` | `KategoriActivity` |
-| Kategori | `POST` | `api/kategori.php` | `FormKategoriActivity` |
-| Kategori | `PUT` | `api/kategori.php?id={id}` | `FormKategoriActivity` |
-| Kategori | `DELETE` | `api/kategori.php?id={id}` | `KategoriActivity` (`KategoriAdapter`) |
-| Pemesanan | `GET` | `api/pemesanan.php` / `?search=` | `PemesananActivity` |
-| Pemesanan | `POST` | `api/pemesanan.php` | `FormPemesananActivity` |
-| Pemesanan | `PUT` | `api/pemesanan.php?id={id}` | `FormPemesananActivity` |
-| Pemesanan | `DELETE` | `api/pemesanan.php?id={id}` | `PemesananActivity` (`PemesananAdapter`) |
-
-## 8. Penanganan Response & Status HTTP
-Seluruh model response (`KategoriResponse.kt`, `WisataResponse.kt`, `PemesananResponse.kt`) memetakan format JSON dari backend UTS:
-
-```json
-{
-  "status": true,
-  "message": "Pesan response",
-  "data": {}
-}
-```
-
-- **200 OK / 201 Created:** Menampilkan `Toast` berhasil dan memperbarui list adapter (`updateData()`).
-- **400 Bad Request:** Menampilkan pesan validasi input tidak valid dari server.
-- **404 Not Found:** Menampilkan notifikasi data tidak ditemukan.
-- **409 Conflict:** Menampilkan peringatan data unik duplikat (`kode_kategori`, `kode_wisata`, `kode_pemesanan`, `email`).
-- **onFailure (Network Error):** Menampilkan notifikasi gagal terhubung ke server lokal.
-
-## 9. Pengujian
-Jalankan aplikasi pada Emulator / perangkat Android dan simpan hasil tangkapan layar ke folder `screenshot/`:
-1. Halaman utama daftar destinasi wisata (`MainActivity`), filter chip kategori, & fitur pencarian.
-2. Tambah wisata (`TambahWisataActivity` - HTTP 201) & edit wisata (`EditWisataActivity` - HTTP 200).
-3. Halaman kategori wisata (`KategoriActivity` & `FormKategoriActivity`).
-4. Halaman pemesanan tiket (`PemesananActivity` & `FormPemesananActivity`).
-5. Konfirmasi hapus data (`DELETE`) dan penanganan validasi error (`400` / `409`).
-
-## 10. GitHub
-Repository: `https://github.com/2511500086-DediFitrianto/PDCS_ANDROIDSTUDIO_2511500086`
-
-```bash
-git add README.md
-git commit -m "Add UAS README documentation"
-git push origin master
-```
-
-## 11. Video Presentasi
-Seluruh anggota kelompok tampil dengan wajah dan suara jelas untuk mendemonstrasikan aplikasi Android yang terhubung dengan REST API, serta menjelaskan bagian kode yang dikerjakan. Upload video ke Google Drive yang sama dan masukkan link ke `link-video.txt`:
-`https://drive.google.com/drive/folders/1gO5V74ec7pDbDtdV6fbdmoo7EdGvwVIt?usp=sharing`
+6. Cara Menjalankan AplikasiLangkah 1: Jalankan Server Backend APIBuka XAMPP atau Laragon, lalu jalankan service Apache dan MySQL.Pastikan folder proyek backend uts-wisata berada di direktori htdocs (XAMPP) atau www (Laragon).Pastikan database db_wisata sudah dibuat dan di-import dari file database/schema.sql.Verifikasi API berjalan dengan membuka http://localhost/uts-wisata/api/wisata.php di browser dan pastikan muncul response JSON dengan "status": true.Langkah 2: Jalankan Aplikasi AndroidClone repository ini:Bashgit clone [https://github.com/2511500086-DediFitrianto/PDCS_ANDROIDSTUDIO_2511500086.git](https://github.com/2511500086-DediFitrianto/PDCS_ANDROIDSTUDIO_2511500086.git)
+Buka proyek di Android Studio dan tunggu proses Gradle Sync selesai.Pastikan BASE_URL pada ApiConfig.kt sudah mengarah ke http://10.0.2.2/uts-wisata/api/ (untuk Emulator).Pilih perangkat Android Emulator dan tekan tombol Run (Shift + F10).7. Daftar Bukti Screenshot (screenshots/)Seluruh bukti pengujian CRUD dan Logcat OkHttp tersimpan di dalam folder screenshots/:No.Nama FileKeterangan Bukti Pengujian101-koneksi.pngKoneksi awal aplikasi ke API kelompok + Logcat OkHttp GET .../wisata.php 200 OK202-list.pngTampilan RecyclerView daftar destinasi wisata yang terisi data dari database db_wisata303-search-atau-detail.pngHasil pencarian wisata menggunakan keyword (GET ?search=) / tampilan detail data (GET ?id=)404-form-tambah.pngTampilan form TambahWisataActivity yang sudah diisi data valid sebelum tombol Simpan ditekan505-post-201.pngLogcat POST .../wisata.php 201 Created, muncul Toast berhasil, dan list otomatis bertambah606-put-200.pngForm EditWisataActivity + Logcat PUT .../wisata.php?id=... 200 OK + Toast berhasil & data list berubah707-delete-200.pngDialog konfirmasi hapus data + Logcat DELETE .../wisata.php?id=... 200 OK + item terhapus dari list808-gagal.pngPengujian validasi error (409 Conflict / 404 Not Found) beserta tampilan Toast pesan error dari serverPenjelasan Kasus Gagal (08-gagal.png)Permintaan POST gagal dengan kode status 409 Conflict karena kode_wisata yang diinput sudah terdaftar di database (UNIQUE constraint), sehingga server menolak penyimpanan duplikat dan aplikasi menampilkan pesan error dari errorBody melalui Toast.
