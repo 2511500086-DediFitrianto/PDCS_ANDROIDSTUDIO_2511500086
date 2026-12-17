@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brown_primary">#6E3B1E</color>
+    <color name="brown_dark">#4A2511</color>
+    <color name="brown_light">#8D5434</color>
+    <color name="cream_bg">#FAF7F2</color>
+    <color name="cream_card">#FFFFFF</color>
+    <color name="cream_chip">#F2EAE1</color>
+    <color name="gold_accent">#E09F3E</color>
+    <color name="text_dark">#2B1810</color>
+    <color name="text_muted">#7A685D</color>
+    <color name="red_delete">#C93B2B</color>
+    <color name="red_bg">#FCEAE8</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>
